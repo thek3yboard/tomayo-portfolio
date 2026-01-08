@@ -1,17 +1,5 @@
-import { Navigation } from "@/components/navigation"
-import { HeroSection } from "@/components/hero-section"
-import { AboutSection } from "@/components/about-section"
-import { ArchiveSection } from "@/components/archive-section"
-import { ContactSection } from "@/components/contact-section"
+import { redirect } from "next/navigation"
 
-export default function Home() {
-  return (
-    <main className="bg-[#ede9e5]">
-      <Navigation />
-      <HeroSection />
-      <AboutSection />
-      <ArchiveSection />
-      <ContactSection />
-    </main>
-  )
+export default function RootPage() {
+  redirect("/en")
 }

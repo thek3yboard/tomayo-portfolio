@@ -1,12 +1,34 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { useRouter } from "next/navigation"
 import { Menu, X } from "lucide-react"
+import { GB, ES } from 'country-flag-icons/react/3x2';
 
-export function Navigation() {
+import { Language } from "@/lib/i18n"
+import { content } from "@/lib/content"
+
+type NavigationProps = {
+  lang: Language
+}
+
+const Flag = ({ children }: { children: React.ReactNode }) => (
+  <div className="w-4 h-auto shrink-0">
+      {children}
+  </div>
+);
+
+export function Navigation({ lang }: NavigationProps) {
+  const t = content[lang]
+
   const [activeSection, setActiveSection] = useState("home")
-  const [language, setLanguage] = useState<"ENG" | "ESP">("ENG")
   const [menuOpen, setMenuOpen] = useState(false)
+  const router = useRouter()
+
+  const toggleLanguage = () => {
+    const nextLang = lang === "en" ? "es" : "en"
+    router.push(`/${nextLang}#${activeSection}`, { scroll: false })
+  }
 
   useEffect(() => {
     const handleScroll = () => {
@@ -55,19 +77,26 @@ export function Navigation() {
       <div className="max-w-[1400px] mx-auto px-6 md:px-16 py-4 md:py-6 flex items-center justify-between">
         {/* Desktop links */}
         <div className="hidden md:flex items-center gap-8 md:gap-16">
-          <NavLink id="home" label="HOME" device="desktop" />
-          <NavLink id="about" label="ABOUT" device="desktop" />
-          <NavLink id="archive" label="ARCHIVE" device="desktop" />
-          <NavLink id="contact" label="CONTACT" device="desktop" />
+          <NavLink id="home" label={t.nav.home} device="desktop" />
+          <NavLink id="about" label={t.nav.about} device="desktop" />
+          <NavLink id="archive" label={t.nav.archive} device="desktop" />
+          <NavLink id="contact" label={t.nav.contact} device="desktop" />
         </div>
 
         {/* Language toggle */}
         <button
-          onClick={() => setLanguage(language === "ENG" ? "ESP" : "ENG")}
+          onClick={toggleLanguage}
           className="font-mono font-bold text-base hover:opacity-70 transition-opacity hidden md:block"
-          disabled
         >
-          {language}/ESP
+          {lang === "en" ? 
+            <span className='flex flex-row gap-2 items-center'>
+              ENG <Flag><GB /></Flag>
+            </span>
+          : 
+            <span className='flex flex-row gap-2 items-center'>
+              ESP <Flag><ES /></Flag>
+            </span>
+          }
         </button>
 
         {/* Mobile hamburger */}
@@ -82,16 +111,23 @@ export function Navigation() {
       {/* Mobile dropdown */}
       {menuOpen && (
         <div className="md:hidden bg-[#ede9e5] border-t border-gray-300 flex flex-col items-center py-6 space-y-6 animate-slideDown">
-          <NavLink id="home" label="HOME" device="mobile" />
-          <NavLink id="about" label="ABOUT" device="mobile" />
-          <NavLink id="archive" label="ARCHIVE" device="mobile" />
-          <NavLink id="contact" label="CONTACT" device="mobile" />
+          <NavLink id="home" label={t.nav.home} device="mobile" />
+          <NavLink id="about" label={t.nav.about} device="mobile" />
+          <NavLink id="archive" label={t.nav.archive} device="mobile" />
+          <NavLink id="contact" label={t.nav.contact} device="mobile" />
           <button
-            onClick={() => setLanguage(language === "ENG" ? "ESP" : "ENG")}
+            onClick={toggleLanguage}
             className="font-mono font-bold text-base hover:opacity-70 transition-opacity"
-            disabled
           >
-            {language}/ESP
+            {lang === "en" ? 
+              <span className='flex flex-row gap-2 items-center'>
+                ENG <Flag><GB /></Flag>
+              </span>
+            : 
+              <span className='flex flex-row gap-2 items-center'>
+                ESP <Flag><ES /></Flag>
+              </span>
+            }
           </button>
         </div>
       )}

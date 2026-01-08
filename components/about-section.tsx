@@ -1,18 +1,23 @@
-export function AboutSection() {
+import { Language } from "@/lib/i18n"
+import { content } from "@/lib/content"
+
+type AboutSectionProps = {
+  lang: Language
+}
+
+export function AboutSection({ lang }: AboutSectionProps) {
+  const t = content[lang]
+
   return (
     <section id="about" className="min-h-screen py-16">
       <div className="max-w-[1400px] mx-auto px-8 md:px-16">
         <div className="mb-12">
           <div className="flex items-center gap-8 mb-8">
-            <h2 className="font-sans font-semibold text-5xl">ABOUT</h2>
+            <h2 className="font-sans font-semibold text-5xl">{t.nav.about}</h2>
             <div className="flex-1 h-[2px] bg-black"></div>
           </div>
           <p className="font-sans text-xl max-w-[1200px]">
-            I'm a proactive and extremely curious person, always looking for new and exciting things to do or learn.
-            Professionally, I've consistently stood out for my strong work ethic and ability to learn quickly, which has
-            led to short and effective training periods. My skills and competencies are further enhanced by my
-            proficiency in graphic design software such as Adobe Photoshop and Illustrator, prototyping in Figma, as
-            well as technical drawing in AutoCAD.
+            {t.about.description}
           </p>
         </div>
 
@@ -25,17 +30,15 @@ export function AboutSection() {
             <div className="flex-1 pb-12">
               <div className="mb-4">
                 <h3 className="font-sans text-xl font-semibold">
-                  Jr Graphic Designer <span className="font-light italic">in Fabricaciones Militares</span>
+                  {t.about.second_job_title} <span className="font-light italic">{t.about.second_job_place}</span>
                 </h3>
-                <p className="font-sans text-xl font-light italic">jan. 2023 - jul. 2024</p>
+                <p className="font-sans text-xl font-light italic">{t.about.second_job_entry_month} 2023 - {t.about.second_job_final_month} 2024</p>
               </div>
               <p className="font-sans text-xl mb-4">
-                In the field of Communications and Institutional Relations, I was responsible for designing and
-                producing graphic materials such as social media posts, press articles, and internal communications, as
-                well as brochures, catalogs, and flyers for conventions and corporate meetings.
+                {t.about.second_job_description}
               </p>
               <p className="font-sans font-light text-xl italic">
-                Photoshop | Illustrator | Project management | Coorporative Relations
+                Photoshop | Illustrator | {t.about.jobs_tool_1} | {t.about.jobs_tool_2}
               </p>
             </div>
           </div>
@@ -47,17 +50,15 @@ export function AboutSection() {
             <div className="flex-1">
               <div className="mb-4">
                 <h3 className="font-sans text-xl font-semibold">
-                  Administrative Assistant <span className="font-light italic">in Fabricaciones Militares</span>
+                  {t.about.first_job_title} <span className="font-light italic">{t.about.first_job_place}</span>
                 </h3>
-                <p className="font-sans text-xl font-light italic">oct. 2021 - jan. 2023</p>
+                <p className="font-sans text-xl font-light italic">{t.about.first_job_entry_month} 2021 - {t.about.first_job_final_month} 2023</p>
               </div>
               <p className="font-sans text-xl mb-4">
-                In the Architecture and Infrastructure field, I carried out administrative tasks such as preparing Excel 
-                spreadsheets, managing construction project documentation, designing and exporting plans, and communicating 
-                with construction companies and handling budget proposals.
+                {t.about.first_job_description}
               </p>
               <p className="font-sans font-light text-xl italic">
-                Photoshop | Illustrator | Project management | Coorporative Relations
+                Photoshop | Illustrator | {t.about.jobs_tool_1} | {t.about.jobs_tool_2}
               </p>
             </div>
           </div>

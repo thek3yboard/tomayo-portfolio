@@ -1,4 +1,13 @@
-export function HeroSection() {
+import { Language } from "@/lib/i18n"
+import { content } from "@/lib/content"
+
+type HeroSectionProps = {
+  lang: Language
+}
+
+export function HeroSection({ lang }: HeroSectionProps) {
+  const t = content[lang]
+
   return (
     <section id="home" className="min-h-screen flex items-center pt-24 pb-16">
       <div className="max-w-[1400px] mx-auto px-8 md:px-16 w-full">
@@ -15,9 +24,9 @@ export function HeroSection() {
               </div>
             </div>
             <div className="font-sans font-semibold space-y-2 text-3xl md:text-4xl tracking-wide mt-2">
-              <p>JR GRAPHIC DESIGNER</p>
-              <p>UX/UI DESIGNER</p>
-              <p>EDITOR</p>
+              <p>{t.hero.first_role}</p>
+              <p>{t.hero.second_role}</p>
+              <p>{t.hero.third_role}</p>
             </div>
           </div>
           <div className="shrink-0">

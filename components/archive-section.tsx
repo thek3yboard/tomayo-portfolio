@@ -1,4 +1,13 @@
-export function ArchiveSection() {
+import { Language } from "@/lib/i18n"
+import { content } from "@/lib/content"
+
+type HeroSectionProps = {
+  lang: Language
+}
+
+export function ArchiveSection({ lang }: HeroSectionProps) {
+  const t = content[lang]
+
   const projects = [
     { id: 1, title: "Project 1", image: "/archive1-color.png" },
     { id: 2, title: "Project 2", image: "/archive2-color.png" },
@@ -13,7 +22,7 @@ export function ArchiveSection() {
       <div className="max-w-[1400px] mx-auto px-8 md:px-16">
         <div className="flex items-center gap-8 mb-12">
           <div className="flex-1 h-[2px] bg-black"></div>
-          <h2 className="font-sans font-semibold text-5xl">ARCHIVE</h2>
+          <h2 className="font-sans font-semibold text-5xl">{t.nav.archive}</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
