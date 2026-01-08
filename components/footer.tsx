@@ -9,10 +9,9 @@ export function Footer({ lang }: FooterSectionProps) {
   const t = content[lang]
 
   return (
-    <div className="flex justify-center">
-      <p className="font-sans font-extralight text-lg max-md:text-sm max-md:mt-6">
-        {t.footer.description}
-      </p>
-    </div>
+    <footer className="w-full font-sans font-extralight text-center text-lg max-md:text-sm 
+      py-4 px-4 pb-[env(safe-area-inset-bottom)]">
+        Diseñado por Tomallos, desarrollado por Juan Ignacio Leiva.
+    </footer>
   )
 }
